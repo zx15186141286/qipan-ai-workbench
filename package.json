@@ -1,0 +1,33 @@
+{
+  "name": "qipan-ai-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local AI video creation workbench with configurable API and MCP integrations",
+  "engines": { "node": ">=22" },
+  "workspaces": ["workflow/studio"],
+  "scripts": {
+    "start": "node workflow/studio/server.mjs",
+    "test": "node --test workflow/studio/test/*.test.mjs",
+    "test:ui": "node workflow/studio/test/ui-references.mjs"
+  },
+  "overrides": {
+    "@volcengine/openapi": {
+      "axios": "1.21.1",
+      "protobufjs": "8.8.1",
+      "uuid": "11.1.1"
+    }
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "2.79.0",
+    "@remotion/bundler": "4.0.545",
+    "@remotion/captions": "4.0.545",
+    "@remotion/media": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

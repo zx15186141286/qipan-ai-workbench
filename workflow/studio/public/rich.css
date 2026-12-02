@@ -1,0 +1,562 @@
+/* ============================================================
+   rich.css — 工作区“饱满化”视觉层（最后加载）
+   方向：渐变头图、彩色分区面板、网点纹理、层次阴影
+   只改表面，不动布局结构与交互
+   ============================================================ */
+
+/* ---------- 1. 底色：从纯白纸变成有光的板面 ---------- */
+.main {
+  background:
+    radial-gradient(1100px 480px at 6% -10%, #fff5f0 0%, transparent 60%),
+    radial-gradient(900px 430px at 100% 0%, #f1effc 0%, transparent 58%),
+    linear-gradient(180deg, #f7f8fc 0%, #f2f4fa 100%);
+}
+
+/* 网点纹理：从顶部往下渐隐，让大片留白有质感 */
+.content { position: relative; }
+
+.content::before {
+  content: "";
+  position: absolute;
+  inset: -6px -40px 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#c3cee2 1px, transparent 1.3px),
+    repeating-linear-gradient(118deg, #23293807 0 1px, transparent 1px 46px);
+  background-size: 20px 20px, auto;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #0009 30%, transparent 76%);
+  mask-image: linear-gradient(180deg, #000 0%, #0009 30%, transparent 76%);
+  opacity: .7;
+}
+
+/* ---------- 2. 页头：真实渲染图头图 ---------- */
+.page-head {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 0;
+  margin: 16px 32px 0;
+  padding: 0;
+  border: 1px solid #efe3df;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #f18874 0%, #e9a99b 26%, #c9bdf0 62%, #8fd0bf 100%) left top / 100% 3px no-repeat,
+    linear-gradient(96deg, #14100d99 0%, #14100d66 24%, #14100d26 48%, transparent 70%),
+    url("/hero-lacquer-full.png") center bottom / 100% auto no-repeat;
+  box-shadow: 0 30px 60px -52px #232938aa, inset 0 1px 0 #fff;
+  background-color: #29231e;
+}
+
+.page-head .section-head { grid-area: 1 / 1; width: 100%; align-items: center; padding: 24px 30px; }
+
+.page-head h1 {
+  background: none;
+  color: #fff;
+  text-shadow: 0 2px 8px #0008;
+}
+
+.page-head .eyebrow,
+.page-head .subline { color: #fff5eb; text-shadow: 0 1px 5px #000b; }
+
+.page-head::before {
+  content: "";
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+  background-image: none;
+  -webkit-mask-image: linear-gradient(100deg, #000 0%, transparent 46%);
+  mask-image: linear-gradient(100deg, #000 0%, transparent 46%);
+}
+
+/* 内描边 + 右上暖光，让照片与卡片边界更柔和 */
+.page-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #ffffff59, inset 0 -40px 60px -50px #4a2a1e66;
+  background: radial-gradient(120% 110% at 100% 0%, #ffd9c824, transparent 62%);
+}
+
+.page-head > * { position: relative; z-index: 1; }
+
+/* 头图上的按钮加投影，保证可读 */
+.page-head .actions button {
+  box-shadow: 0 10px 24px -16px #2a1a1466, 0 1px 0 #ffffffcc inset;
+}
+.page-head .actions .quiet { background: #fffffff0; color: #323a49; }
+.page-head .actions .quiet:hover { background: #fff; }
+
+/* 项目类页面的主体区也统一成浮板，避免长条白底 */
+.content > section {
+  position: relative;
+  padding: 22px 22px 18px;
+  background: #fff;
+  border: 1px solid #e9ecf3;
+  border-radius: 14px;
+  box-shadow: 0 22px 48px -46px #232938cc;
+  margin-bottom: 18px;
+}
+
+.content > section > .section-head:first-child { padding-bottom: 11px; border-bottom: 1px dashed #eaedf4; }
+
+/* ---------- 3. 阶段条：胶囊容器 ---------- */
+.steps {
+  margin: 14px 32px 0;
+  padding: 4px 8px;
+  background: #fff;
+  border: 1px solid #e9ecf3;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px -46px #232938aa;
+}
+
+.steps .step:first-child { border-radius: 9px 0 0 9px; }
+.steps .step:last-child { border-radius: 0 9px 9px 0; }
+
+/* ---------- 4. 指标卡：彩色面板 ---------- */
+.metric-grid { gap: 14px; }
+
+.metric {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 18px 20px 20px;
+  border: 1px solid #ece5e2;
+  background:
+    radial-gradient(120px 110px at 100% 118%, #f1887418, transparent 72%),
+    linear-gradient(155deg, #fff 0%, #fff8f5 100%);
+  box-shadow: 0 20px 40px -38px #232938cc, inset 0 1px 0 #fff;
+}
+
+.metric.coral  { background: radial-gradient(120px 110px at 100% 118%, #e2604418, transparent 72%), linear-gradient(155deg, #fff 0%, #ffeee8 100%); border-color: #f3ddd6; }
+.metric.teal   { background: radial-gradient(120px 110px at 100% 118%, #2b8a7218, transparent 72%), linear-gradient(155deg, #fff 0%, #eafaf4 100%); border-color: #d8efe7; }
+.metric.violet { background: radial-gradient(120px 110px at 100% 118%, #7263b81a, transparent 72%), linear-gradient(155deg, #fff 0%, #f0edfc 100%); border-color: #e0daf6; }
+.metric.gold   { background: radial-gradient(120px 110px at 100% 118%, #a5792b1a, transparent 72%), linear-gradient(155deg, #fff 0%, #fff5e2 100%); border-color: #f2e4c8; }
+
+.metric-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #6c7688; letter-spacing: 0; }
+.metric:focus-visible { outline: 2px solid #2b8a72; outline-offset: 3px; }
+.metric:hover { transform: none; }
+.project-overview { scroll-margin-top: 24px; }
+
+.metric strong {
+  font-size: 34px;
+  background: linear-gradient(170deg, #2b3344 0%, #4b5568 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.metric.coral strong  { background-image: linear-gradient(170deg, #cf5340 0%, #a3362a 100%); }
+.metric.teal strong   { background-image: linear-gradient(170deg, #2b8a72 0%, #1d6455 100%); }
+.metric.violet strong { background-image: linear-gradient(170deg, #7263b8 0%, #4f438c 100%); }
+.metric.gold strong   { background-image: linear-gradient(170deg, #a5792b 0%, #7a5517 100%); }
+
+.metric-icon {
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px #ffffff66;
+}
+.metric.coral .metric-icon  { background: linear-gradient(150deg, #ffdacd, #ffbda6); color: #a43f2d; }
+.metric.teal .metric-icon   { background: linear-gradient(150deg, #cdf0e4, #a3e2d0); color: #1e6b56; }
+.metric.violet .metric-icon { background: linear-gradient(150deg, #e1dafb, #c7bdf2); color: #55489a; }
+.metric.gold .metric-icon   { background: linear-gradient(150deg, #ffe8bf, #f6d497); color: #7b591a; }
+
+.page-head.has-shortcuts > .section-head { align-self: start; }
+.page-head > .metric-grid {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 0;
+  padding: 20px 24px;
+  gap: 12px;
+  background: none;
+}
+.page-head .metric {
+  padding: 14px 16px;
+  border: 1px solid #ffffff80;
+  border-radius: 8px;
+  background: #ffffff0d;
+  box-shadow: none;
+  text-shadow: 0 1px 3px #000, 0 0 6px #0009;
+}
+.page-head .metric::before,
+.page-head .metric::after { display: none; }
+.page-head .metric:hover { background: #ffffff24; border-color: #fffc; box-shadow: none; }
+.page-head .metric:focus-visible { outline-color: #fff; }
+.page-head .metric .metric-label { color: #fff; font-size: 12px; }
+.page-head .metric strong { background: none; color: #fff; font-size: 26px; margin: 8px 0 6px; letter-spacing: 0; }
+.page-head .metric small { color: #fff; }
+.page-head .metric .metric-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: none;
+  color: #fff;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 2px #000b);
+}
+
+/* ---------- 5. 分区：白色浮板 + 顶部渐变细线 ---------- */
+.overview-grid { gap: 18px; align-items: start; }
+
+.overview-grid > section {
+  position: relative;
+  padding: 20px 20px 18px;
+  background: #fff;
+  border: 1px solid #e9ecf3;
+  border-bottom: 1px solid #e9ecf3;
+  border-radius: 14px;
+  box-shadow: 0 22px 48px -46px #232938cc;
+}
+
+.overview-grid > section::before {
+  content: "";
+  position: absolute;
+  left: 18px; right: 18px; top: 0;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, #f18874, #c9bdf0 62%, transparent);
+  opacity: .6;
+}
+
+.overview-grid > section .section-head { margin-bottom: 14px; }
+
+/* 分区标题下加一条虚线，形成“面板头部”层 */
+.overview-grid > section > .section-head,
+.project-overview > .section-head,
+.creation-section > .section-head {
+  padding-bottom: 11px;
+  border-bottom: 1px dashed #eaedf4;
+}
+
+/* 项目总览也做成浮板 */
+.project-overview {
+  position: relative;
+  margin-top: 18px;
+  padding: 20px 20px 14px;
+  background: #fff;
+  border: 1px solid #e9ecf3;
+  border-radius: 14px;
+  box-shadow: 0 22px 48px -46px #232938cc;
+}
+
+.project-overview::before {
+  content: "";
+  position: absolute;
+  left: 18px; right: 18px; top: 0;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, #f18874, #f6c9b8 55%, transparent);
+  opacity: .6;
+}
+
+.project-overview .dashboard-project-row:last-of-type { border-bottom: 0; }
+
+/* ---------- 6. 创作面板：加一圈中间调的内阴影 ---------- */
+.creation-composer {
+  border-radius: 12px;
+  box-shadow: 0 18px 44px -44px #232938cc, inset 0 1px 0 #fff;
+}
+
+.creation-section .section-head { margin-bottom: 12px; }
+
+/* ---------- 7. 顶栏：轻微磨砂，避免纯白 ---------- */
+.workspace-bar {
+  background: linear-gradient(180deg, #ffffffd9 0%, #ffffffb3 100%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- 8. 空状态：淡渐变底 ---------- */
+.empty {
+  border-radius: 12px;
+  background: linear-gradient(150deg, #fff 0%, #f7f9fd 100%);
+}
+
+/* 嵌套卡片在白色面板里也要有层次 */
+.profile,
+.shot,
+.asset-item,
+.skill-entry {
+  background: linear-gradient(180deg, #fff 0%, #fbfcff 100%);
+  border-color: #e6ebf3;
+  box-shadow: 0 14px 30px -32px #232938aa;
+}
+
+/* ---------- 9. 服务连接 / 最近任务的层级 ---------- */
+.connection-summary > strong {
+  border-color: #d3ece4;
+  background: linear-gradient(160deg, #ffffff, #f3fbf8);
+}
+
+/* ---------- 10. 项目选择区与步骤按钮的层次 ---------- */
+.dashboard-stages button {
+  background: linear-gradient(180deg, #fff 0%, #fafbfe 100%);
+  border-color: #e6eaf2;
+}
+
+.dashboard-project-row { padding: 14px 4px; }
+
+.dashboard-project-row > div strong::before {
+  content: "";
+  display: inline-block;
+  width: 6px; height: 6px;
+  margin-right: 9px;
+  border-radius: 50%;
+  vertical-align: 2px;
+  background: linear-gradient(140deg, #f18874, #e0ac9c);
+  box-shadow: 0 0 0 3px #f1887414;
+}
+
+/* ---------- 11. 窄屏 ---------- */
+.generation-reference { padding: 14px 0; border-top: 1px solid #e1e5eb; min-width: 0; }
+.reference-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.reference-heading strong { font-size: 13px; }
+.reference-library { margin-top: 12px; }
+.reference-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px; max-height: 260px; overflow: auto; padding: 8px 3px; }
+.reference-option { display: grid; grid-template-rows: 80px auto; align-items: start; padding: 6px; min-width: 0; text-align: left; }
+.reference-option img, .reference-option video { width: 100%; height: 80px; object-fit: contain; background: #eff2f3; }
+.reference-option span { font-size: 12px; overflow-wrap: anywhere; }
+.reference-option[aria-pressed="true"] { border-color: #2b8a72; background: #eaf6f0; }
+.generation-reference .reference-preview { margin-top: 12px; min-width: 0; }
+.generation-reference .reference-preview video { width: 180px; max-width: 60%; height: 110px; object-fit: contain; background: #181b1e; }
+.generation-reference .reference-preview span { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .page-head { margin: 14px 22px 0; padding: 0; }
+  .page-head .section-head { padding: 20px; }
+  .steps { margin: 12px 22px 0; }
+}
+
+@media (max-width: 850px) {
+  .page-head { margin: 12px 18px 0; border-radius: 14px; }
+  .page-head::before { grid-area: 2 / 1; }
+  .page-head .section-head { grid-area: 1 / 1; }
+  .page-head > .metric-grid { grid-area: 2 / 1; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px; gap: 6px; }
+  .page-head .metric { padding: 9px 6px; }
+  .page-head .metric .metric-label { justify-content: center; font-size: 11px; }
+  .page-head .metric .metric-icon,
+  .page-head .metric small { display: none; }
+  .page-head .metric strong { margin: 6px 0 0; font-size: 20px; text-align: center; }
+  .steps { margin: 10px 18px 0; }
+  .overview-grid > section,
+  .project-overview { padding: 16px 14px 14px; }
+  .content::before { display: none; }
+}
+
+@media (max-width: 600px) {
+  .page-head { margin: 10px 18px 0; padding: 0; border-radius: 12px; }
+  .page-head .section-head { padding: 16px 15px; }
+  .page-head::after { width: 180px; height: 180px; right: -80px; top: -70px; }
+  .steps { margin: 10px 18px 0; padding: 3px 6px; }
+  .metric { padding: 14px 15px 16px; border-radius: 12px; }
+  .metric strong { font-size: 28px; }
+  .metric-icon { width: 26px; height: 26px; border-radius: 8px; }
+}
+
+/* ============================================================
+   12. 工作台首屏：把“开始创作”收进头图右侧
+   头图左侧标题、右侧创作卡、底部指标条
+   ============================================================ */
+.page-head.has-composer {
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 43%);
+  grid-template-rows: auto auto;
+  align-content: space-between;
+  align-items: start;
+  min-height: 0;
+  padding: 0;
+  background:
+    linear-gradient(90deg, #f18874 0%, #e9a99b 26%, #c9bdf0 62%, #8fd0bf 100%) left top / 100% 3px no-repeat,
+    linear-gradient(96deg, #14100da6 0%, #14100d70 26%, #14100d2e 52%, transparent 76%),
+    url("/hero-lacquer-full.png") center 34% / cover no-repeat;
+  background-color: #29231e;
+}
+
+/* 原来的 16:9 占位元素不再需要，高度交给内容 */
+.page-head.has-composer::before { display: none; }
+
+.page-head.has-composer > .section-head {
+  grid-area: 1 / 1;
+  align-self: start;
+  width: auto;
+  padding: 26px 30px 12px;
+}
+
+.page-head.has-composer > .creation-section {
+  grid-area: 1 / 2;
+  align-self: center;
+  margin: 22px 22px 13px 0;
+  padding: 16px 18px 14px;
+  border-radius: 14px;
+  background: #fffffff2;
+  border: 1px solid #ffffffd9;
+  box-shadow: 0 26px 64px -34px #17100bd9;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.page-head.has-composer > .creation-section > .section-head {
+  margin-bottom: 10px;
+  padding: 0 0 9px;
+  border-bottom: 1px dashed #e8e2dd;
+}
+
+.page-head.has-composer .creation-section h2 { font-size: 14px; color: #3b3835; padding-left: 12px; }
+.page-head.has-composer .creation-section h2::before { height: 13px; }
+.page-head.has-composer .creation-section .composer-modes { padding: 0 0 8px; gap: 14px; }
+.page-head.has-composer .creation-section textarea {
+  min-height: 84px;
+  padding: 13px 14px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+.page-head.has-composer .creation-section .composer-footer { padding: 10px 0 0; border-top: 0; }
+.page-head.has-composer .creation-section .composer-context { padding-top: 10px; gap: 6px; }
+.page-head.has-composer .creation-section .composer-context select { font-size: 11px; padding: 6px; }
+.page-head.has-composer .creation-section #creation-model-picker { margin-top: 8px; }
+.page-head.has-composer .creation-section .model-picker { gap: 8px; }
+.page-head.has-composer .creation-section .model-picker label { font-size: 11px; margin-bottom: 4px; }
+.page-head.has-composer .creation-section .model-trigger { min-height: 34px; font-size: 12px; padding: 6px 9px; }
+.page-head.has-composer .creation-section .badge { font-size: 10px; }
+
+.page-head.has-composer > .metric-grid {
+  grid-area: 2 / 1 / 3 / 3;
+  align-self: end;
+  padding: 4px 24px 20px;
+}
+
+/* 中等宽度：创作卡换到标题下方，避免挤压 */
+@media (max-width: 1040px) {
+  .page-head.has-composer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  .page-head.has-composer > .section-head { grid-area: 1 / 1; padding: 18px 18px 10px; }
+  .page-head.has-composer > .creation-section { grid-area: 2 / 1; margin: 6px 14px 12px; }
+  .page-head.has-composer > .metric-grid { grid-area: 3 / 1; padding: 0 14px 16px; }
+}
+
+@media (max-width: 600px) {
+  .page-head.has-composer > .section-head { padding: 16px 15px 8px; }
+  .page-head.has-composer > .creation-section { margin: 4px 10px 10px; padding: 13px 13px 11px; }
+  .page-head.has-composer > .metric-grid { padding: 0 10px 12px; }
+}
+
+/* ---------- 13. 头图创作卡：玻璃面板，不遮住画面 ---------- */
+.page-head.has-composer > .creation-section {
+  background: #1711108f;
+  border: 1px solid #ffffff33;
+  box-shadow: 0 30px 70px -38px #000000e6, inset 0 1px 0 #ffffff1f;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  color: #f7f1ea;
+}
+
+.page-head.has-composer .creation-section > .section-head { border-bottom-color: #ffffff30; }
+.page-head.has-composer .creation-section h2 { color: #fff; }
+.page-head.has-composer .creation-section h2::before {
+  background: linear-gradient(180deg, #ffc0ae, #f18874);
+  box-shadow: 0 0 8px -2px #f18874;
+}
+.page-head.has-composer .creation-section .badge { background: #ffffff26; color: #fff; }
+
+.page-head.has-composer .creation-section .composer-modes label { color: #f4ebe4; }
+.page-head.has-composer .creation-section .composer-modes input { accent-color: #f18874; }
+.page-head.has-composer .creation-section .composer-modes svg { color: #ffc3b1; }
+
+.page-head.has-composer .creation-section .creation-composer {
+  background: #ffffff0d;
+  border: 1px solid #ffffff26;
+  box-shadow: none;
+  animation: none;
+  border-radius: 10px;
+}
+.page-head.has-composer .creation-section .creation-composer:focus-within {
+  background: #ffffff14;
+  border-color: #ffffff4d;
+  box-shadow: 0 0 0 3px #f188742e;
+}
+
+.page-head.has-composer .creation-section textarea {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  caret-color: #ffb9a6;
+}
+.page-head.has-composer .creation-section textarea::placeholder { color: #ffffff9e; }
+.page-head.has-composer .creation-section textarea:focus {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.page-head.has-composer .creation-section .composer-footer { border-top: 1px solid #ffffff1f; }
+.page-head.has-composer .creation-section .composer-footer .quiet {
+  color: #f6ede6;
+  background: #ffffff14;
+  border-color: #ffffff2b;
+}
+.page-head.has-composer .creation-section .composer-footer .quiet:hover {
+  background: #ffffff29;
+  border-color: #ffffff59;
+}
+
+.page-head.has-composer #creation-model-picker label { color: #ffffffcc; }
+.page-head.has-composer .creation-section .composer-context select,
+.page-head.has-composer .creation-section .model-picker select {
+  background: #ffffff14;
+  color: #fff;
+  border-color: #ffffff2e;
+}
+.page-head.has-composer .creation-section .composer-context select:hover,
+.page-head.has-composer .creation-section .model-picker select:hover {
+  background: #ffffff20;
+  border-color: #ffffff59;
+}
+.page-head.has-composer .creation-section .composer-context select:focus,
+.page-head.has-composer .creation-section .model-picker select:focus {
+  border-color: #ffffff73;
+  outline: 2px solid #ffffff26;
+}
+.page-head.has-composer .creation-section .model-picker option,
+.page-head.has-composer .creation-section .composer-context option {
+  color: #f5f1ec;
+  background: #23202a;
+}
+
+.page-head.has-composer .creation-section .composer-context { color: #ffffffb3; }
+.page-head.has-composer .creation-section .composer-context svg { color: #ffc8b7; }
+.page-head.has-composer .creation-section .composer-context button {
+  color: #f6ede6;
+  background: transparent;
+  border-color: transparent;
+}
+.page-head.has-composer .creation-section .composer-context button:hover {
+  background: #ffffff1f;
+  color: #fff;
+}
+
+/* 宽屏才用两列，窄屏保持上下堆叠 */
+@media (min-width: 1041px) {
+  .page-head.has-composer {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 40%);
+  }
+}
+
+/* 玻璃卡里的文字加一点投影，照片再亮也读得清 */
+.page-head.has-composer .creation-section .section-head h2,
+.page-head.has-composer .creation-section .composer-modes label,
+.page-head.has-composer .creation-section .model-picker label,
+.page-head.has-composer #creation-model-picker label,
+.page-head.has-composer .creation-section .composer-context,
+.page-head.has-composer .creation-section textarea::placeholder {
+  text-shadow: 0 1px 3px #00000080;
+}
